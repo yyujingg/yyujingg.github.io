@@ -1,0 +1,526 @@
+
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        
+        .game-container {
+            position: relative;
+            width: 900px;
+            height: 600px;
+            background: linear-gradient(to bottom, #8b7355 0%, #654321 100%);
+            border: 5px solid #4a3728;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .rope-anchor {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border-radius: 50%;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        
+        .rope {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform-origin: top center;
+            width: 4px;
+            background: #8b4513;
+            transition: all 0.05s;
+        }
+        
+        .hook {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffd700, #ffa500);
+            border-radius: 50%;
+            border: 3px solid #b8860b;
+            z-index: 99;
+        }
+        
+        .item {
+            position: absolute;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .gold-small {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border: 2px solid #b8860b;
+        }
+        
+        .gold-medium {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border: 3px solid #b8860b;
+        }
+        
+        .gold-large {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #ffd700, #ff8c00);
+            border: 4px solid #b8860b;
+        }
+        
+        .diamond {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #00ced1, #1e90ff);
+            border: 2px solid #4169e1;
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        
+        .rock {
+            width: 60px;
+            height: 50px;
+            background: radial-gradient(circle, #808080, #696969);
+            border: 2px solid #4a4a4a;
+            border-radius: 10px;
+        }
+        
+        .sandbag {
+            width: 70px;
+            height: 60px;
+            background: radial-gradient(circle, #8b4513, #654321);
+            border: 2px solid #4a3728;
+            border-radius: 10px;
+        }
+        
+        .score-board {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-size: 18px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 101;
+        }
+        
+        .timer {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            z-index: 101;
+        }
+        
+        .message {
+            position: absolute;
+            top: 50%;
+回复 黄宇静: 
+给我完整代码
+left: 50%;
+transform: translate(-50%, -50%);
+background: rgba(0,0,0,0.9);
+color: white;
+padding: 40px 60px;
+border-radius: 15px;
+text-align: center;
+display: none;
+z-index: 200;
+}
+    .message h2 {
+        font-size: 36px;
+        margin-bottom: 20px;
+        color: #ffd700;
+    }
+    
+    .message p {
+        font-size: 20px;
+        margin: 10px 0;
+    }
+    
+    .message button {
+        padding: 15px 40px;
+        font-size: 20px;
+        background: linear-gradient(145deg, #ffd700, #ff8c00);
+        color: #4a3728;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        font-weight: bold;
+    }
+    
+    .message button:hover {
+        transform: scale(1.05);
+    }
+    
+    .controls-hint {
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(255,255,255,0.8);
+        font-size: 14px;
+        text-align: center;
+    }
+    
+    .mining-area {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 80px;
+        background: linear-gradient(to top, #4a3728, #654321);
+        border-top: 3px solid #8b4513;
+    }
+</style>
+</head>
+<body>
+<div class="game-container" id="gameContainer">
+<div class="rope-anchor" id="ropeAnchor"></div>
+    <div class="rope" id="rope"></div>
+    
+    <div class="hook" id="hook"></div>
+    
+    <div class="score-board">
+        <div>💰 分数：<span id="score">0</span></div>
+        <div style="margin-top: 5px;">⭐ 目标：<span id="target">5000</span></div>
+    </div>
+    
+    <div class="timer" id="timer">时间：<span id="timeLeft">60</span>s</div>
+    
+    <div class="mining-area"></div>
+    
+    <div class="controls-hint">鼠标移动瞄准 | 点击或按空格发射钩子</div>
+    
+    <div class="message" id="startMessage">
+        <h2>⛏️ 黄金矿工</h2>
+        <p>经典的挖矿游戏！</p>
+        <p>收集黄金、钻石，避开石头和沙袋</p>
+        <button onclick="startGame()">开始挖矿</button>
+    </div>
+    
+    <div class="message" id="gameOverMessage">
+        <h2>⏰ 时间到!</h2>
+        <p>最终得分：<span id="finalScore">0</span></p>
+        <button onclick="restartGame()">再玩一次</button>
+    </div>
+    
+    <div class="message" id="winMessage">
+        <h2>🏆 恭喜发财!</h2>
+        <p>达成目标！</p>
+        <p>最终得分：<span id="winScore">0</span></p>
+        <button onclick="restartGame()">继续挑战</button>
+    </div>
+</div>
+<script>
+    const config = {
+        ropeLength: 50,
+        maxRopeLength: 550,
+        swingSpeed: 0.03,
+        hookSpeed: 6,
+        returnSpeed: 10,
+        gameTime: 60,
+        targetScore: 5000
+    };
+    let gameState = {
+        running: false,
+        score: 0,
+        timeLeft: config.gameTime,
+        ropeAngle: Math.PI / 2,
+        ropeLength: config.ropeLength,
+        hookState: 'idle',
+        items: [],
+        timerInterval: null
+    };
+    const gameContainer = document.getElementById('gameContainer');
+    const ropeEl = document.getElementById('rope');
+    const hookEl = document.getElementById('hook');
+    const scoreEl = document.getElementById('score');
+    const timeEl = document.getElementById('timeLeft');
+    const startMessage = document.getElementById('startMessage');
+    const gameOverMessage = document.getElementById('gameOverMessage');
+    const winMessage = document.getElementById('winMessage');
+    function initItems() {
+        gameState.items = [];
+        
+        for (let i = 0; i < 8; i++) {
+回复 黄宇静: 
+给我完整代码
+gameState.items.push({
+type: 'gold-small',
+value: 100,
+x: Math.random() * 700 + 100,
+y: Math.random() * 400 + 150,
+radius: 15,
+weight: 1,
+element: null
+});
+}
+        for (let i = 0; i < 5; i++) {
+            gameState.items.push({
+                type: 'gold-medium',
+                value: 300,
+                x: Math.random() * 700 + 100,
+                y: Math.random() * 400 + 150,
+                radius: 25,
+                weight: 2,
+                element: null
+            });
+        }
+        
+        for (let i = 0; i < 3; i++) {
+            gameState.items.push({
+                type: 'gold-large',
+                value: 800,
+                x: Math.random() * 700 + 100,
+                y: Math.random() * 400 + 150,
+                radius: 40,
+                weight: 4,
+                element: null
+            });
+        }
+        
+        for (let i = 0; i < 4; i++) {
+            gameState.items.push({
+                type: 'diamond',
+                value: 500,
+                x: Math.random() * 700 + 100,
+                y: Math.random() * 400 + 150,
+                radius: 20,
+                weight: 1.5,
+                element: null
+            });
+        }
+        
+        for (let i = 0; i < 4; i++) {
+            gameState.items.push({
+                type: 'rock',
+                value: -200,
+                x: Math.random() * 700 + 100,
+                y: Math.random() * 400 + 150,
+                radius: 30,
+                weight: 5,
+                element: null
+            });
+        }
+        
+        for (let i = 0; i < 3; i++) {
+            gameState.items.push({
+                type: 'sandbag',
+                value: -300,
+                x: Math.random() * 700 + 100,
+                y: Math.random() * 400 + 150,
+                radius: 35,
+                weight: 6,
+                element: null
+            });
+        }
+        
+        createItemElements();
+    }
+    function createItemElements() {
+        gameState.items.forEach(item => {
+            const el = document.createElement('div');
+            el.className = `item ${item.type}`;
+            el.style.left = item.x + 'px';
+            el.style.top = item.y + 'px';
+            gameContainer.appendChild(el);
+            item.element = el;
+        });
+    }
+    function startGame() {
+        gameState.running = true;
+        gameState.score = 0;
+        gameState.timeLeft = config.gameTime;
+        gameState.ropeAngle = Math.PI / 2;
+        gameState.ropeLength = config.ropeLength;
+        gameState.hookState = 'swinging';
+        gameState.items = [];
+        
+        initItems();
+        updateUI();
+        
+        startMessage.style.display = 'none';
+        gameOverMessage.style.display = 'none';
+        winMessage.style.display = 'none';
+        
+        if (gameState.timerInterval) {
+            clearInterval(gameState.timerInterval);
+        }
+        gameState.timerInterval = setInterval(() => {
+            if (gameState.running) {
+                gameState.timeLeft--;
+                timeEl.textContent = gameState.timeLeft;
+                
+                if (gameState.timeLeft <= 0) {
+                    endGame(false);
+                }
+            }
+        }, 1000);
+        
+        gameLoop();
+    }
+    function restartGame() {
+        startGame();
+    }
+    function updateUI() {
+回复 黄宇静: 
+给我完整代码
+scoreEl.textContent = gameState.score;
+}
+    function gameLoop() {
+        if (!gameState.running) return;
+        
+        updateHook();
+        updatePosition();
+        
+        requestAnimationFrame(gameLoop);
+    }
+    function updateHook() {
+        switch (gameState.hookState) {
+            case 'swinging':
+                gameState.ropeAngle += config.swingSpeed * (Math.random() > 0.5 ? 1 : -1);
+                
+                if (gameState.ropeAngle < 0.1 || gameState.ropeAngle > Math.PI - 0.1) {
+                    config.swingSpeed *= -1;
+                }
+                
+                if (gameState.ropeLength < config.maxRopeLength) {
+                    gameState.ropeLength += config.hookSpeed;
+                    checkCollision();
+                } else {
+                    gameState.hookState = 'returning';
+                }
+                break;
+                
+            case 'returning':
+                gameState.ropeLength -= config.returnSpeed;
+                
+                if (gameState.ropeLength <= config.ropeLength) {
+                    gameState.ropeLength = config.ropeLength;
+                    gameState.hookState = 'swinging';
+                    config.swingSpeed = 0.03;
+                }
+                break;
+        }
+    }
+    function updatePosition() {
+        const anchorX = 450;
+        const anchorY = 40;
+        
+        const hookX = anchorX + Math.cos(gameState.ropeAngle) * gameState.ropeLength;
+        const hookY = anchorY + Math.sin(gameState.ropeAngle) * gameState.ropeLength;
+        
+        const ropeAngleDeg = (gameState.ropeAngle * 180 / Math.PI) - 90;
+        ropeEl.style.width = gameState.ropeLength + 'px';
+        ropeEl.style.transform = `rotate(${ropeAngleDeg}deg)`;
+        
+        hookEl.style.left = (hookX - 15) + 'px';
+        hookEl.style.top = (hookY - 15) + 'px';
+    }
+    function checkCollision() {
+        const hookX = 450 + Math.cos(gameState.ropeAngle) * gameState.ropeLength;
+        const hookY = 40 + Math.sin(gameState.ropeAngle) * gameState.ropeLength;
+        
+        for (let item of gameState.items) {
+            if (!item.caught && !item.collected) {
+                const dx = hookX - (item.x + item.radius);
+                const dy = hookY - (item.y + item.radius);
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                
+                if (distance < item.radius + 15) {
+                    catchItem(item);
+                    break;
+                }
+            }
+        }
+    }
+    function catchItem(item) {
+        item.caught = true;
+        gameState.hookState = 'returning';
+        
+        const points = Math.floor(item.value / item.weight);
+        gameState.score += points;
+        
+        if (item.element) {
+            item.element.style.opacity = '0';
+            item.collected = true;
+            
+            setTimeout(() => {
+                if (item.element && item.element.parentNode) {
+                    item.element.remove();
+                }
+            }, 500);
+        }
+        
+        updateUI();
+        
+        if (gameState.score >= config.targetScore) {
+            endGame(true);
+        }
+        
+        checkAllCollected();
+    }
+    function checkAllCollected() {
+        const remaining = gameState.items.filter(item => !item.collected).length;
+        if (remaining === 0) {
+            setTimeout(() => {
+                if (gameState.running) {
+                    initItems();
+                }
+            }, 1000);
+        }
+    }
+回复 黄宇静: 
+给我完整代码
+function endGame(victory) {
+gameState.running = false;
+clearInterval(gameState.timerInterval);
+        if (victory) {
+            document.getElementById('winScore').textContent = gameState.score;
+            winMessage.style.display = 'block';
+        } else {
+            document.getElementById('finalScore').textContent = gameState.score;
+            gameOverMessage.style.display = 'block';
+        }
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && gameState.running && gameState.hookState === 'swinging') {
+            gameState.hookState = 'returning';
+        }
+    });
+    gameContainer.addEventListener('click', () => {
+        if (gameState.running && gameState.hookState === 'swinging') {
+            gameState.hookState = 'returning';
+        }
+    });
+    gameContainer.addEventListener('mousemove', (e) => {
+        if (!gameState.running) return;
+        
+        const rect = gameContainer.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        const mouseY = e.clientY - rect.top;
+        
+        const anchorX = 450;
+        const anchorY = 40;
+        
+        const newAngle = Math.atan2(mouseY - anchorY, mouseX - anchorX);
+        
+        if (newAngle > 0.1 && newAngle < Math.PI - 0.1) {
+            gameState.ropeAngle = newAngle;
+        }
+    });
+    startMessage.style.display = 'block';
+</script>
+</body>
+</html>
+Initial commit - 添加黄金矿工
